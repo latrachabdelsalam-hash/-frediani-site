@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frediani — Restaurant à Bouskoura</title>
+<meta name="description" content="Frediani, restaurant à Bouskoura, Casablanca : cuisine marocaine généreuse, carte, réservation et accès.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#fbf3df; --creme2:#f7ecd7; --sable:#ead9b8;
+  --brun:#2b1a12; --brun2:#3a2418; --cuivre:#b85c2e; --orange:#d97732;
+  --texte:#4a382c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texte);background:var(--creme)}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.surtitre{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--cuivre)}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:999px;text-decoration:none;
+  letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:700;
+  border:1px solid transparent;cursor:pointer;transition:.25s}
+.btn-plein{background:var(--creme);color:var(--brun)}
+.btn-plein:hover{background:#fff}
+.btn-contour{background:transparent;color:var(--creme);border-color:rgba(251,243,223,.8)}
+.btn-contour:hover{background:rgba(251,243,223,.15)}
+.btn-brun{background:var(--brun);color:var(--creme)}
+.btn-brun:hover{background:var(--brun2)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;color:var(--creme);display:flex;flex-direction:column;
+  background:linear-gradient(100deg,rgba(24,13,7,.88) 0%,rgba(24,13,7,.55) 45%,rgba(24,13,7,.25) 100%),
+  url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1920&auto=format&fit=crop") center/cover no-repeat;
+  transition:filter .6s}
+.hero.midi{filter:brightness(1.25) saturate(1.05)}
+nav{display:flex;align-items:center;gap:2.5rem;padding:1.6rem clamp(1.2rem,5vw,4rem)}
+.logo{font-size:1.9rem;font-weight:900;text-decoration:none}
+nav .liens{margin-left:auto;display:flex;gap:2.2rem}
+nav .liens a{text-decoration:none;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;font-weight:600}
+nav .liens a:hover{color:var(--orange)}
+nav .btn{padding:.8rem 1.4rem}
+.hero-contenu{flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:2rem clamp(1.2rem,5vw,4rem);max-width:760px}
+.hero .surtitre{color:var(--orange)}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);line-height:1.02;font-weight:700;margin:1.1rem 0}
+.hero p{font-size:1.12rem;line-height:1.6;max-width:34rem;color:#f3e7cf}
+.hero-boutons{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.moment{align-self:flex-end;margin:0 clamp(1.2rem,5vw,4rem) 2.5rem;padding:1.1rem 1.3rem;
+  background:rgba(24,13,7,.55);border:1px solid rgba(251,243,223,.35);border-radius:18px;backdrop-filter:blur(6px)}
+.moment .surtitre{color:#f3e7cf;font-size:.62rem}
+.moment .choix{display:flex;gap:.6rem;margin:.8rem 0}
+.moment button{padding:.65rem 1.2rem;border-radius:999px;border:1px solid rgba(251,243,223,.5);
+  background:transparent;color:var(--creme);font:inherit;font-weight:600;cursor:pointer}
+.moment button.actif{background:var(--creme);color:var(--brun)}
+.moment p{font-size:.85rem;color:#e9dcc2}
+.defiler{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);
+  letter-spacing:.35em;text-transform:uppercase;font-size:.65rem;text-decoration:none;color:#f3e7cf}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(4rem,9vw,7.5rem) clamp(1.2rem,5vw,4rem)}
+section h2{font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.08;color:var(--brun);margin:1rem 0 1.2rem}
+section p{line-height:1.75;font-size:1.05rem}
+
+.esprit{background:var(--creme2);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.esprit .lien{display:inline-block;margin-top:1.6rem;color:var(--cuivre);font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;text-decoration:none;border-bottom:2px solid var(--cuivre);padding-bottom:.3rem}
+.esprit-images{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.esprit-images img{width:100%;height:480px;object-fit:cover;border-radius:6px}
+.esprit-images img:first-child{margin-top:3.5rem;height:420px}
+
+.carte{background:var(--sable);text-align:center}
+.filtres{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin:2rem 0 2.8rem}
+.filtres button{padding:.7rem 1.5rem;border-radius:999px;border:1px solid var(--brun);
+  background:transparent;color:var(--brun);font:inherit;font-size:.75rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.filtres button.actif{background:var(--brun);color:var(--creme)}
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;max-width:1200px;margin:auto;text-align:left}
+.plat{background:#fffaf0;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(43,26,18,.14)}
+.plat .photo{position:relative}
+.plat img{width:100%;height:220px;object-fit:cover}
+.badge{position:absolute;top:1rem;left:1rem;background:rgba(251,243,223,.92);color:var(--brun);
+  padding:.4rem .9rem;border-radius:999px;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.plat .infos{padding:1.4rem 1.5rem 1.6rem}
+.plat h3{font-size:1.45rem;color:var(--brun);margin-bottom:.5rem}
+.plat p{font-size:.95rem;color:#7a6555}
+.prix{margin-top:1rem;font-weight:700;color:var(--cuivre);font-size:1.1rem}
+.plat.masque{display:none}
+
+.reservation{background:var(--brun);color:var(--creme);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.reservation h2{color:var(--creme)}
+.reservation p{color:#e9dcc2}
+.coordonnees{margin-top:2rem;display:grid;gap:1rem;font-size:1.05rem}
+.coordonnees a{color:var(--creme);text-decoration:none;font-weight:600}
+form{background:var(--brun2);border:1px solid rgba(251,243,223,.25);border-radius:20px;padding:2rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+label{display:block;letter-spacing:.25em;text-transform:uppercase;font-size:.62rem;font-weight:700;color:#e9dcc2;margin-bottom:.5rem}
+input,select{width:100%;padding:.95rem 1rem;border-radius:10px;border:1px solid rgba(251,243,223,.4);
+  background:rgba(0,0,0,.25);color:var(--creme);font:inherit;color-scheme:dark}
+.pleine{grid-column:1/-1}
+form .btn{width:100%;margin-top:1.4rem;border:0}
+.mention{text-align:center;font-size:.82rem;color:#cbb896;margin-top:1rem}
+.confirmation{display:none;margin-top:1.2rem;background:rgba(39,174,96,.18);border:1px solid #27ae60;
+  color:#d9f5e3;padding:1rem;border-radius:12px;line-height:1.55}
+
+.trouver{background:var(--creme2);text-align:center}
+.carte-stylisee{position:relative;max-width:980px;height:420px;margin:2.6rem auto 2rem;border-radius:22px;overflow:hidden;
+  background:
+    linear-gradient(0deg,transparent 49%,#fff 49%,#fff 51%,transparent 51%),
+    linear-gradient(90deg,transparent 31%,#fff 31%,#fff 33%,transparent 33%),
+    linear-gradient(90deg,transparent 68%,#f3c98b 68%,#f3c98b 70%,transparent 70%),
+    linear-gradient(0deg,transparent 74%,#f3c98b 74%,#f3c98b 76%,transparent 76%),
+    radial-gradient(circle at 12% 30%,#b7d3a8 0 90px,transparent 91px),
+    radial-gradient(circle at 88% 88%,#bcd9e8 0 110px,transparent 111px),
+    #f1e3c2}
+.repere{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);text-align:center}
+.repere .etiquette{background:#fff;color:var(--brun);font-weight:700;font-size:.8rem;
+  padding:.35rem .8rem;border-radius:8px;box-shadow:0 6px 18px rgba(43,26,18,.25)}
+.repere .pointe{width:34px;height:34px;margin:.35rem auto 0;background:#d63a2f;border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);border:4px solid #fff;box-shadow:0 8px 20px rgba(43,26,18,.3)}
+
+footer{background:var(--brun);color:var(--creme);padding:2.2rem clamp(1.2rem,5vw,4rem);
+  display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+footer .logo{font-size:1.6rem}
+footer p{margin:auto;font-size:.88rem;color:#cbb896}
+footer a{color:var(--creme)}
+
+@media (max-width:900px){
+  nav .liens{display:none}
+  .esprit,.reservation{grid-template-columns:1fr}
+  .plats{grid-template-columns:1fr 1fr}
+  .moment{align-self:stretch}
+  .defiler{display:none}
+}
+@media (max-width:560px){
+  .plats,.champs{grid-template-columns:1fr}
+  .esprit-images img{height:320px}
+  .esprit-images img:first-child{height:280px}
+  nav .btn{display:none}
+  footer p{margin:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <nav>
+    <a class="logo" href="#">frediani.</a>
+    <div class="liens">
+      <a href="#histoire">Notre histoire</a>
+      <a href="#carte">La carte</a>
+      <a href="#trouver">Nous trouver</a>
+    </div>
+    <a class="btn btn-plein" href="#reservation">Réserver une table</a>
+  </nav>
+
+  <div class="hero-contenu">
+    <p class="surtitre" id="hero-surtitre">Dîner sous les lanternes</p>
+    <h1 id="hero-titre">Les soirées<br>ont une autre<br>saveur.</h1>
+    <p id="hero-texte">Quand la lumière baisse, Frediani devient un refuge chaleureux pour les grandes tablées.</p>
+    <div class="hero-boutons">
+      <a class="btn btn-plein" href="#reservation">Réserver une table</a>
+      <a class="btn btn-contour" href="#carte">Découvrir la carte</a>
+    </div>
+  </div>
+
+  <div class="moment">
+    <p class="surtitre">Choisissez votre moment</p>
+    <div class="choix">
+      <button type="button" id="btn-midi">01&nbsp; Le midi</button>
+      <button type="button" id="btn-soir" class="actif">02&nbsp; Le soir</button>
+    </div>
+    <p>Un décor, deux atmosphères. La même générosité.</p>
+  </div>
+
+  <a class="defiler" href="#histoire">Faire défiler ↓</a>
+</header>
+
+<section class="esprit" id="histoire">
+  <div>
+    <p class="surtitre">01 / L'esprit Frediani</p>
+    <h2>Une table qui<br>rassemble.</h2>
+    <p>À Bouskoura, Frediani imagine une cuisine sincère, inspirée des parfums du Maroc et servie avec la simplicité des belles maisons.</p>
+    <a class="lien" href="#carte">Voir nos incontournables →</a>
+  </div>
+  <div class="esprit-images">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900&auto=format&fit=crop" alt="Table conviviale dans un restaurant">
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=900&auto=format&fit=crop" alt="Intérieur chaleureux du restaurant">
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <p class="surtitre">02 / La carte</p>
+  <h2>À goûter, à partager.</h2>
+  <div class="filtres" id="filtres">
+    <button type="button" class="actif" data-filtre="tous">Tous</button>
+    <button type="button" data-filtre="partager">À partager</button>
+    <button type="button" data-filtre="plats">Plats</button>
+    <button type="button" data-filtre="douceurs">Douceurs</button>
+  </div>
+  <div class="plats" id="plats">
+    <article class="plat" data-categorie="partager">
+      <div class="photo"><span class="badge">À partager</span>
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=900&auto=format&fit=crop" alt="Table Frediani"></div>
+      <div class="infos"><h3>Table Frediani</h3>
+        <p>Salades fraîches, zaalouk, briouates &amp; pain maison</p><p class="prix">220 DH</p></div>
+    </article>
+    <article class="plat" data-categorie="plats">
+      <div class="photo"><span class="badge">Plats</span>
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=900&auto=format&fit=crop" alt="Tajine d'agneau"></div>
+      <div class="infos"><h3>Tajine d'agneau</h3>
+        <p>Pruneaux, amandes grillées, sésame blond</p><p class="prix">145 DH</p></div>
+    </article>
+    <article class="plat" data-categorie="plats">
+      <div class="photo"><span class="badge">Plats</span>
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=900&auto=format&fit=crop" alt="Couscous Frediani"></div>
+      <div class="infos"><h3>Couscous Frediani</h3>
+        <p>Sept légumes, bouillon parfumé &amp; semoule fine</p><p class="prix">125 DH</p></div>
+    </article>
+    <article class="plat" data-categorie="plats">
+      <div class="photo"><span class="badge">Plats</span>
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=900&auto=format&fit=crop" alt="Pastilla de poulet"></div>
+      <div class="infos"><h3>Pastilla de poulet</h3>
+        <p>Fleur d'oranger, cannelle &amp; amandes</p><p class="prix">135 DH</p></div>
+    </article>
+    <article class="plat" data-categorie="douceurs">
+      <div class="photo"><span class="badge">Douceurs</span>
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=900&auto=format&fit=crop" alt="Pavlova à la fleur d'oranger"></div>
+      <div class="infos"><h3>Pavlova à la fleur d'oranger</h3>
+        <p>Agrumes, crème légère &amp; pistache</p><p class="prix">65 DH</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="reservation" id="reservation">
+  <div>
+    <p class="surtitre">03 / À votre table</p>
+    <h2>Faites de la place aux bons moments.</h2>
+    <p>Déjeuner en famille, dîner à deux ou grande tablée : dites-nous quand vous venez.</p>
+    <div class="coordonnees">
+      <a href="tel:+212694010218">📞 +212 6 94 01 02 18</a>
+      <span>📍 1A Lot 46 Al Khair, Z.I Ouled Saleh<br>Bouskoura, Casablanca</span>
+    </div>
+  </div>
+  <form id="form-reservation">
+    <div class="champs">
+      <div><label for="nom">Votre nom</label><input id="nom" name="nom" required autocomplete="name"></div>
+      <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" required autocomplete="tel"></div>
+      <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+      <div><label for="heure">Heure</label><input id="heure" name="heure" type="time" required></div>
+      <div class="pleine"><label for="convives">Nombre de convives</label>
+        <select id="convives" name="convives">
+          <option>2 personnes</option>
+          <option>3 à 5 personnes</option>
+          <option>6 personnes ou plus</option>
+        </select></div>
+    </div>
+    <button class="btn btn-plein" type="submit">Demander une réservation</button>
+    <p class="mention">Réservation confirmée par téléphone · Ouvert jusqu'à 20h</p>
+    <p class="confirmation" id="confirmation"></p>
+  </form>
+</section>
+
+<section class="trouver" id="trouver">
+  <p class="surtitre">04 / Nous trouver</p>
+  <h2>On vous garde une place.</h2>
+  <p>Frediani · Bouskoura, Casablanca</p>
+  <div class="carte-stylisee" role="img" aria-label="Carte stylisée de l'emplacement de Frediani à Bouskoura">
+    <div class="repere"><div class="etiquette">Frediani</div><div class="pointe"></div></div>
+  </div>
+  <a class="btn" style="border-color:var(--brun);color:var(--brun)" target="_blank" rel="noopener"
+     href="https://www.google.com/maps/search/?api=1&amp;query=Frediani+1A+Lot+46+Al+Khair+Ouled+Saleh+Bouskoura+Casablanca">
+     Ouvrir dans Maps ↗</a>
+</section>
+
+<footer>
+  <span class="logo">frediani.</span>
+  <p>© 2026 Frediani · Une maison de goût à Bouskoura</p>
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+<script>
+// Bascule midi / soir
+const hero = document.getElementById("hero");
+const moments = {
+  midi: {
+    surtitre: "Déjeuner au soleil",
+    titre: "Le midi a<br>son propre<br>éclat.",
+    texte: "À la lumière du jour, Frediani ouvre ses fenêtres et sert une cuisine fraîche, généreuse et pleine de parfums."
+  },
+  soir: {
+    surtitre: "Dîner sous les lanternes",
+    titre: "Les soirées<br>ont une autre<br>saveur.",
+    texte: "Quand la lumière baisse, Frediani devient un refuge chaleureux pour les grandes tablées."
+  }
+};
+function choisirMoment(cle) {
+  document.getElementById("btn-midi").classList.toggle("actif", cle === "midi");
+  document.getElementById("btn-soir").classList.toggle("actif", cle === "soir");
+  hero.classList.toggle("midi", cle === "midi");
+  document.getElementById("hero-surtitre").textContent = moments[cle].surtitre;
+  document.getElementById("hero-titre").innerHTML = moments[cle].titre;
+  document.getElementById("hero-texte").textContent = moments[cle].texte;
+}
+document.getElementById("btn-midi").addEventListener("click", () => choisirMoment("midi"));
+document.getElementById("btn-soir").addEventListener("click", () => choisirMoment("soir"));
+
+// Filtres de la carte
+document.getElementById("filtres").addEventListener("click", (e) => {
+  const bouton = e.target.closest("button");
+  if (!bouton) return;
+  document.querySelectorAll("#filtres button").forEach(b => b.classList.toggle("actif", b === bouton));
+  const filtre = bouton.dataset.filtre;
+  document.querySelectorAll(".plat").forEach(plat => {
+    plat.classList.toggle("masque", filtre !== "tous" && plat.dataset.categorie !== filtre);
+  });
+});
+
+// Réservation : confirmation à l'écran (à brancher sur un vrai envoi plus tard)
+document.getElementById("form-reservation").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nom = document.getElementById("nom").value.trim();
+  const date = document.getElementById("date").value;
+  const heure = document.getElementById("heure").value;
+  const convives = document.getElementById("convives").value;
+  const confirmation = document.getElementById("confirmation");
+  confirmation.textContent =
+    `Merci ${nom} ! Votre demande pour ${convives.toLowerCase()} le ${date} à ${heure} est bien notée. ` +
+    "Nous vous appellerons pour la confirmer.";
+  confirmation.style.display = "block";
+});
+</script>
+</body>
+</html>
